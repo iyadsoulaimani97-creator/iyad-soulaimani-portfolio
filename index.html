@@ -1,0 +1,1117 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Iyad Soulaimani — Freelance Web Developer &amp; Digital Creator</title>
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Google Fonts: Space Grotesk, Inter, JetBrains Mono -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500;600&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet" />
+
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            display: ['"Space Grotesk"', 'sans-serif'],
+            sans: ['Inter', 'sans-serif'],
+            mono: ['"JetBrains Mono"', 'monospace'],
+          },
+          colors: {
+            obsidian: '#050508',
+            surface: '#0b0c14',
+            cyanGlow: '#22d3ee',
+            violetGlow: '#8b5cf6',
+            electric: '#3b82f6',
+          },
+        },
+      },
+    };
+  </script>
+
+  <style>
+    :root {
+      color-scheme: dark;
+    }
+
+    body {
+      background-color: #050508;
+      color: #f1f5f9;
+      font-family: 'Inter', sans-serif;
+      overflow-x: hidden;
+    }
+
+    /* Ambient futuristic grid overlay */
+    .bg-grid {
+      background-size: 56px 56px;
+      background-image:
+        linear-gradient(to right, rgba(34, 211, 238, 0.035) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(139, 92, 246, 0.035) 1px, transparent 1px);
+    }
+
+    /* Glassmorphism panel */
+    .glass {
+      background: rgba(12, 14, 24, 0.58);
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+      border: 1px solid rgba(148, 163, 184, 0.14);
+      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.45);
+    }
+
+    .glass-card {
+      background: linear-gradient(145deg, rgba(15, 18, 30, 0.72), rgba(9, 10, 18, 0.62));
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      border: 1px solid rgba(148, 163, 184, 0.13);
+      transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1),
+                  border-color 0.35s ease,
+                  box-shadow 0.35s ease;
+    }
+
+    .glass-card:hover {
+      border-color: rgba(34, 211, 238, 0.45);
+      box-shadow: 0 18px 45px rgba(34, 211, 238, 0.12), 0 0 28px rgba(139, 92, 246, 0.1);
+    }
+
+    /* Animated gradient text */
+    .gradient-text {
+      background: linear-gradient(120deg, #f8fafc 0%, #22d3ee 42%, #8b5cf6 78%, #60a5fa 100%);
+      background-size: 200% auto;
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+      animation: shimmerText 8s linear infinite;
+    }
+
+    @keyframes shimmerText {
+      to {
+        background-position: 200% center;
+      }
+    }
+
+    /* Typing cursor blink */
+    .cursor-blink {
+      animation: blink 0.9s steps(2, start) infinite;
+    }
+    @keyframes blink {
+      0%, 100% { opacity: 1; }
+      50% { opacity: 0; }
+    }
+
+    /* Scroll reveal animations */
+    .reveal {
+      opacity: 0;
+      transform: translateY(28px);
+      transition: opacity 0.8s cubic-bezier(0.22, 1, 0.36, 1),
+                  transform 0.8s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    .reveal.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* Pulse indicator */
+    .pulse-dot {
+      box-shadow: 0 0 0 0 rgba(52, 211, 153, 0.7);
+      animation: pulseRing 2.2s infinite;
+    }
+    @keyframes pulseRing {
+      0% { box-shadow: 0 0 0 0 rgba(52, 211, 153, 0.65); }
+      70% { box-shadow: 0 0 0 10px rgba(52, 211, 153, 0); }
+      100% { box-shadow: 0 0 0 0 rgba(52, 211, 153, 0); }
+    }
+
+    /* Modal transition */
+    #projectModal {
+      transition: opacity 0.28s ease;
+    }
+    #projectModalContent {
+      transition: transform 0.3s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.28s ease;
+    }
+
+    /* Subtle scrollbar */
+    ::-webkit-scrollbar {
+      width: 8px;
+    }
+    ::-webkit-scrollbar-track {
+      background: #050508;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: rgba(148, 163, 184, 0.25);
+      border-radius: 999px;
+    }
+    ::-webkit-scrollbar-thumb:hover {
+      background: rgba(34, 211, 238, 0.55);
+    }
+  </style>
+</head>
+<body class="bg-obsidian text-slate-100 antialiased selection:bg-cyan-400/30 selection:text-cyan-100">
+  <!-- Interactive Constellation Particle Canvas -->
+  <canvas id="particleCanvas" class="fixed inset-0 z-0 pointer-events-none w-full h-full"></canvas>
+
+  <!-- Subtle Radial Ambient Glows -->
+  <div class="fixed inset-0 z-0 pointer-events-none bg-grid opacity-80"></div>
+  <div class="fixed -top-40 -left-40 w-[520px] h-[520px] rounded-full bg-cyan-500/10 blur-[130px] pointer-events-none z-0"></div>
+  <div class="fixed top-1/3 -right-40 w-[560px] h-[560px] rounded-full bg-violet-600/10 blur-[140px] pointer-events-none z-0"></div>
+  <div class="fixed bottom-0 left-1/3 w-[480px] h-[480px] rounded-full bg-blue-600/10 blur-[130px] pointer-events-none z-0"></div>
+
+  <!-- Navigation Header -->
+  <header class="fixed top-0 inset-x-0 z-40 px-4 sm:px-6 pt-4">
+    <nav class="max-w-6xl mx-auto glass rounded-2xl px-4 sm:px-6 py-3 flex items-center justify-between gap-4">
+      <!-- Brand Logo -->
+      <a href="#top" class="flex items-center gap-2.5 group shrink-0">
+        <div class="w-9 h-9 rounded-xl bg-gradient-to-br from-cyan-400 to-violet-600 p-[1px]">
+          <div class="w-full h-full rounded-[11px] bg-obsidian flex items-center justify-center font-display font-bold text-sm text-cyan-300 group-hover:text-white transition-colors">
+            IS
+          </div>
+        </div>
+        <div class="hidden sm:block">
+          <span class="font-display font-semibold text-sm tracking-wide text-white block leading-tight">Iyad Soulaimani</span>
+          <span class="font-mono text-[10px] text-cyan-300/80 uppercase tracking-widest block">Marrakech • Dev</span>
+        </div>
+      </a>
+
+      <!-- Desktop Nav Links -->
+      <div class="hidden md:flex items-center gap-1 text-sm text-slate-300">
+        <a href="#about" class="px-3.5 py-2 rounded-xl hover:text-white hover:bg-white/5 transition-colors">About</a>
+        <a href="#projects" class="px-3.5 py-2 rounded-xl hover:text-white hover:bg-white/5 transition-colors">Projects</a>
+        <a href="#services" class="px-3.5 py-2 rounded-xl hover:text-white hover:bg-white/5 transition-colors">Services</a>
+        <a href="#contact" class="px-3.5 py-2 rounded-xl hover:text-white hover:bg-white/5 transition-colors">Contact</a>
+      </div>
+
+      <!-- Live Marrakech Time + CTA -->
+      <div class="flex items-center gap-2.5">
+        <div class="hidden sm:flex items-center gap-2 px-3 py-1.5 rounded-xl bg-white/[0.04] border border-white/10 font-mono text-xs text-slate-300">
+          <span class="w-1.5 h-1.5 rounded-full bg-cyan-400"></span>
+          <span id="navClock">--:--:--</span>
+          <span class="text-slate-500">RAK</span>
+        </div>
+        <a href="#contact" class="px-4 py-2 rounded-xl bg-gradient-to-r from-cyan-500 to-violet-600 text-white text-xs sm:text-sm font-medium hover:opacity-95 hover:shadow-lg hover:shadow-cyan-500/25 transition-all whitespace-nowrap">
+          Hire Me
+        </a>
+        <!-- Mobile Menu Toggle -->
+        <button id="mobileMenuBtn" aria-label="Toggle Menu" class="md:hidden p-2 rounded-xl bg-white/5 border border-white/10 text-slate-200 hover:text-white">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 12h16M4 18h16" />
+          </svg>
+        </button>
+      </div>
+    </nav>
+
+    <!-- Mobile Dropdown Menu -->
+    <div id="mobileMenu" class="hidden md:hidden max-w-6xl mx-auto mt-2 glass rounded-2xl p-3 flex flex-col gap-1 text-sm text-slate-200">
+      <a href="#about" class="mobile-link px-4 py-2.5 rounded-xl hover:bg-white/5">About</a>
+      <a href="#projects" class="mobile-link px-4 py-2.5 rounded-xl hover:bg-white/5">Projects</a>
+      <a href="#services" class="mobile-link px-4 py-2.5 rounded-xl hover:bg-white/5">Services</a>
+      <a href="#contact" class="mobile-link px-4 py-2.5 rounded-xl hover:bg-white/5">Contact</a>
+      <div class="mt-2 pt-2 border-t border-white/10 px-4 py-1 flex items-center justify-between font-mono text-xs text-slate-400">
+        <span>Marrakech Time</span>
+        <span id="mobileClock" class="text-cyan-300">--:--:--</span>
+      </div>
+    </div>
+  </header>
+
+  <!-- Main Content -->
+  <main id="top" class="relative z-10 max-w-6xl mx-auto px-4 sm:px-6">
+
+    <!-- 1. HERO SECTION -->
+    <section class="min-h-screen flex flex-col justify-center pt-28 pb-16 sm:pt-32">
+      <div class="max-w-4xl">
+        <!-- Status Bar -->
+        <div class="reveal visible flex flex-wrap items-center gap-3 mb-7">
+          <div class="inline-flex items-center gap-2.5 px-4 py-1.5 rounded-full glass border-emerald-400/25 text-xs font-mono text-emerald-300">
+            <span class="w-2 h-2 rounded-full bg-emerald-400 pulse-dot"></span>
+            Available for Freelance Projects
+          </div>
+          <div class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full glass text-xs font-mono text-slate-300">
+            <svg class="w-3.5 h-3.5 text-cyan-400" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M12 21s-6-5.33-6-10a6 6 0 1112 0c0 4.67-6 10-6 10z" />
+              <circle cx="12" cy="11" r="2.2" />
+            </svg>
+            Marrakech, Morocco • <span id="heroClock" class="text-cyan-300">--:--:--</span>
+          </div>
+        </div>
+
+        <!-- Main Heading -->
+        <p class="reveal visible font-mono text-xs sm:text-sm uppercase tracking-[0.28em] text-cyan-300 mb-3">
+          Hello World, I’m
+        </p>
+        <h1 class="reveal visible font-display font-bold text-4xl sm:text-6xl lg:text-7xl tracking-tight leading-[1.06] mb-5">
+          <span class="gradient-text">Iyad Soulaimani</span>
+        </h1>
+
+        <!-- Dynamic Typing Role Subtitle -->
+        <div class="reveal visible h-10 sm:h-12 flex items-center text-xl sm:text-2xl lg:text-3xl font-display text-slate-200 mb-6">
+          <span id="typedRole" class="font-medium"></span>
+          <span class="cursor-blink text-cyan-400 ml-1 font-mono">|</span>
+        </div>
+
+        <p class="reveal visible text-base sm:text-lg text-slate-400 leading-relaxed max-w-2xl mb-9">
+          A 15-year-old 10th-grade student and independent freelance web developer based in Marrakech.
+          I craft sleek, high-performing websites, e-commerce storefronts, and interactive digital experiences
+          for ambitious businesses and creators.
+        </p>
+
+        <!-- Primary CTAs -->
+        <div class="reveal visible flex flex-wrap items-center gap-4 mb-10">
+          <a href="#projects" class="px-7 py-3.5 rounded-2xl bg-gradient-to-r from-cyan-500 via-blue-500 to-violet-600 text-white font-medium text-sm sm:text-base shadow-lg shadow-cyan-500/20 hover:shadow-cyan-400/35 hover:-translate-y-0.5 transition-all flex items-center gap-2">
+            View My Work
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M17 8l4 4m0 0l-4 4m4-4H3" />
+            </svg>
+          </a>
+          <a href="#contact" class="px-7 py-3.5 rounded-2xl glass text-slate-100 font-medium text-sm sm:text-base hover:border-cyan-400/50 hover:-translate-y-0.5 transition-all">
+            Get in Touch
+          </a>
+        </div>
+
+        <!-- Quick Contact Chips -->
+        <div class="reveal visible flex flex-wrap items-center gap-3">
+          <!-- Email Chip -->
+          <div class="inline-flex items-center glass rounded-2xl pl-4 pr-2 py-2 gap-3 text-sm">
+            <a href="mailto:iyadsoulaimani97@gmail.com" class="flex items-center gap-2 text-slate-200 hover:text-cyan-300 transition-colors">
+              <svg class="w-4 h-4 text-cyan-400 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M3 8l9 6 9-6M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z" />
+              </svg>
+              <span class="font-mono text-xs sm:text-sm break-all">iyadsoulaimani97@gmail.com</span>
+            </a>
+            <button onclick="copyText('iyadsoulaimani97@gmail.com', 'Email copied!')" class="p-2 rounded-xl bg-white/5 hover:bg-cyan-400/20 text-slate-300 hover:text-cyan-300 transition-colors" title="Copy email">
+              <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                <rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect>
+                <path d="M5 15H4a2 2 0 01-2-2V4a2 2 0 012-2h9a2 2 0 012 2v1"></path>
+              </svg>
+            </button>
+          </div>
+
+          <!-- Phone Chip -->
+          <div class="inline-flex items-center glass rounded-2xl pl-4 pr-2 py-2 gap-3 text-sm">
+            <a href="tel:+34685091128" class="flex items-center gap-2 text-slate-200 hover:text-violet-300 transition-colors">
+              <svg class="w-4 h-4 text-violet-400 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M3 5a2 2 0 012-2h3.28a1 1 0 01.95.68l1.5 4.5a1 1 0 01-.5 1.21l-2.26 1.13a11.04 11.04 0 005.52 5.52l1.13-2.26a1 1 0 011.21-.5l4.5 1.5a1 1 0 01.68.95V19a2 2 0 01-2 2h-1C9.72 21 3 14.28 3 6V5z" />
+              </svg>
+              <span class="font-mono text-xs sm:text-sm whitespace-nowrap">+34 685 09 11 28</span>
+            </a>
+            <button onclick="copyText('+34 685 09 11 28', 'Phone number copied!')" class="p-2 rounded-xl bg-white/5 hover:bg-violet-400/20 text-slate-300 hover:text-violet-300 transition-colors" title="Copy phone number">
+              <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                <rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect>
+                <path d="M5 15H4a2 2 0 01-2-2V4a2 2 0 012-2h9a2 2 0 012 2v1"></path>
+              </svg>
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Key Metrics Strip -->
+      <div class="reveal grid grid-cols-2 sm:grid-cols-4 gap-4 mt-14">
+        <div class="glass-card rounded-2xl p-5">
+          <div class="font-display font-bold text-2xl sm:text-3xl text-white mb-1">15</div>
+          <div class="font-mono text-[11px] uppercase tracking-wider text-slate-400">Years Old • Grade 10</div>
+        </div>
+        <div class="glass-card rounded-2xl p-5">
+          <div class="font-display font-bold text-2xl sm:text-3xl text-cyan-300 mb-1">3</div>
+          <div class="font-mono text-[11px] uppercase tracking-wider text-slate-400">Languages Spoken</div>
+        </div>
+        <div class="glass-card rounded-2xl p-5">
+          <div class="font-display font-bold text-2xl sm:text-3xl text-violet-300 mb-1">MUN</div>
+          <div class="font-mono text-[11px] uppercase tracking-wider text-slate-400">NASA 2027 Accepted</div>
+        </div>
+        <div class="glass-card rounded-2xl p-5">
+          <div class="font-display font-bold text-2xl sm:text-3xl text-blue-300 mb-1">100%</div>
+          <div class="font-mono text-[11px] uppercase tracking-wider text-slate-400">Responsive &amp; Custom</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 2. ABOUT / PROFILE DOSSIER -->
+    <section id="about" class="py-20 sm:py-28">
+      <div class="reveal mb-12">
+        <span class="font-mono text-xs uppercase tracking-[0.25em] text-cyan-400 block mb-2">01 // Profile Dossier</span>
+        <h2 class="font-display font-bold text-3xl sm:text-4xl lg:text-5xl text-white">About Me</h2>
+      </div>
+
+      <div class="grid lg:grid-cols-12 gap-6 items-stretch">
+        <!-- Terminal Style Card -->
+        <div class="reveal lg:col-span-7 glass-card rounded-3xl overflow-hidden flex flex-col">
+          <!-- Terminal Header Bar -->
+          <div class="px-5 py-3.5 border-b border-white/10 bg-white/[0.02] flex items-center justify-between">
+            <div class="flex items-center gap-2">
+              <span class="w-3 h-3 rounded-full bg-rose-500/80"></span>
+              <span class="w-3 h-3 rounded-full bg-amber-400/80"></span>
+              <span class="w-3 h-3 rounded-full bg-emerald-400/80"></span>
+            </div>
+            <span class="font-mono text-xs text-slate-400">iyad@marrakech:~/dossier.json</span>
+            <span class="font-mono text-[10px] text-cyan-300/80">LIVE</span>
+          </div>
+
+          <div class="p-6 sm:p-8 flex-1 flex flex-col justify-between gap-6">
+            <div class="space-y-4 text-slate-300 leading-relaxed text-sm sm:text-base">
+              <p>
+                I’m <strong class="text-white font-semibold">Iyad Soulaimani</strong>, a 15-year-old 10th-grade high school student
+                and independent freelance web developer based in the <strong class="text-cyan-300 font-medium">Izdihar / Menara area of Marrakech, Morocco</strong>.
+              </p>
+              <p>
+                I specialize in building modern, interactive websites and 3D-inspired web experiences for local businesses,
+                tutors, and online stores. My focus is clean design, smooth animation, and mobile-first usability that turns
+                visitors into clients.
+              </p>
+            </div>
+
+            <!-- Code-like quick facts -->
+            <div class="rounded-2xl bg-obsidian/80 border border-white/10 p-4 sm:p-5 font-mono text-xs sm:text-sm space-y-2">
+              <div><span class="text-violet-400">const</span> <span class="text-cyan-300">location</span> = <span class="text-emerald-300">"Marrakech, Morocco (Izdihar / Menara)"</span>;</div>
+              <div><span class="text-violet-400">const</span> <span class="text-cyan-300">languages</span> = [<span class="text-amber-200">"French"</span>, <span class="text-amber-200">"English"</span>, <span class="text-amber-200">"Darija"</span>];</div>
+              <div><span class="text-violet-400">const</span> <span class="text-cyan-300">education</span> = <span class="text-emerald-300">"10th Grade High School Student"</span>;</div>
+              <div><span class="text-violet-400">const</span> <span class="text-cyan-300">status</span> = <span class="text-emerald-300">"Open for Freelance Commissions"</span>;</div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Highlights Column -->
+        <div class="reveal lg:col-span-5 flex flex-col gap-6">
+          <!-- Achievements Card -->
+          <div class="glass-card rounded-3xl p-6 sm:p-7 flex-1">
+            <div class="w-10 h-10 rounded-xl bg-cyan-500/15 border border-cyan-400/30 flex items-center justify-center mb-4">
+              <svg class="w-5 h-5 text-cyan-300" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M12 14l9-5-9-5-9 5 9 5z" />
+                <path stroke-linecap="round" stroke-linejoin="round" d="M12 14l6.16-3.422a12.083 12.083 0 01.665 6.479A11.952 11.952 0 0012 20.055a11.952 11.952 0 00-6.824-2.998 12.078 12.078 0 01.665-6.479L12 14z" />
+              </svg>
+            </div>
+            <h3 class="font-display font-semibold text-xl text-white mb-3">Achievements &amp; Leadership</h3>
+            <ul class="space-y-3 text-sm text-slate-300">
+              <li class="flex gap-3">
+                <span class="text-cyan-400 mt-1">▸</span>
+                <span>Accepted into the <strong class="text-white">Brainlyne &amp; American Center Georgetown Model United Nations (MUN) NASA 2027</strong> program.</span>
+              </li>
+              <li class="flex gap-3">
+                <span class="text-violet-400 mt-1">▸</span>
+                <span>Authored a humanitarian club proposal for <strong class="text-white">Interact Atlas</strong> in Marrakech.</span>
+              </li>
+            </ul>
+          </div>
+
+          <!-- Beyond Code Card -->
+          <div class="glass-card rounded-3xl p-6 sm:p-7 flex-1">
+            <div class="w-10 h-10 rounded-xl bg-violet-500/15 border border-violet-400/30 flex items-center justify-center mb-4">
+              <svg class="w-5 h-5 text-violet-300" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M13 10V3L4 14h7v7l9-11h-7z" />
+              </svg>
+            </div>
+            <h3 class="font-display font-semibold text-xl text-white mb-3">Beyond Code</h3>
+            <div class="flex flex-wrap gap-2">
+              <span class="px-3 py-1.5 rounded-xl bg-white/[0.04] border border-white/10 text-xs text-slate-200">Online Retail &amp; Reselling (Morocco)</span>
+              <span class="px-3 py-1.5 rounded-xl bg-white/[0.04] border border-white/10 text-xs text-slate-200">Short-Form Video Editing</span>
+              <span class="px-3 py-1.5 rounded-xl bg-white/[0.04] border border-white/10 text-xs text-slate-200">European Football</span>
+              <span class="px-3 py-1.5 rounded-xl bg-white/[0.04] border border-white/10 text-xs text-slate-200">Motorsport Enthusiast</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 3. SELECTED PROJECTS -->
+    <section id="projects" class="py-20 sm:py-28">
+      <div class="reveal flex flex-col md:flex-row md:items-end justify-between gap-6 mb-12">
+        <div>
+          <span class="font-mono text-xs uppercase tracking-[0.25em] text-cyan-400 block mb-2">02 // Selected Works</span>
+          <h2 class="font-display font-bold text-3xl sm:text-4xl lg:text-5xl text-white">Featured Projects</h2>
+        </div>
+
+        <!-- Category Filters -->
+        <div class="flex flex-wrap gap-2" id="projectFilters">
+          <button data-filter="all" class="filter-btn active px-4 py-2 rounded-xl text-xs sm:text-sm font-medium bg-cyan-500/20 text-cyan-200 border border-cyan-400/40 transition-all">
+            All
+          </button>
+          <button data-filter="client" class="filter-btn px-4 py-2 rounded-xl text-xs sm:text-sm font-medium glass text-slate-300 hover:text-white transition-all">
+            Client Sites
+          </button>
+          <button data-filter="ecommerce" class="filter-btn px-4 py-2 rounded-xl text-xs sm:text-sm font-medium glass text-slate-300 hover:text-white transition-all">
+            E-Commerce
+          </button>
+          <button data-filter="creative" class="filter-btn px-4 py-2 rounded-xl text-xs sm:text-sm font-medium glass text-slate-300 hover:text-white transition-all">
+            Creative / Personal
+          </button>
+        </div>
+      </div>
+
+      <!-- Projects Grid -->
+      <div id="projectsGrid" class="grid md:grid-cols-2 gap-6">
+        <!-- Populated dynamically via JS for clean modal & filtering logic -->
+      </div>
+    </section>
+
+    <!-- 4. SERVICES & TECH STACK -->
+    <section id="services" class="py-20 sm:py-28">
+      <div class="reveal mb-12">
+        <span class="font-mono text-xs uppercase tracking-[0.25em] text-cyan-400 block mb-2">03 // Capabilities</span>
+        <h2 class="font-display font-bold text-3xl sm:text-4xl lg:text-5xl text-white">Services &amp; Tech Stack</h2>
+      </div>
+
+      <!-- Services Grid -->
+      <div class="grid sm:grid-cols-2 lg:grid-cols-4 gap-5 mb-12">
+        <div class="reveal glass-card rounded-3xl p-6 group">
+          <div class="w-11 h-11 rounded-2xl bg-cyan-500/15 border border-cyan-400/25 flex items-center justify-center mb-5 group-hover:scale-110 transition-transform">
+            <svg class="w-5 h-5 text-cyan-300" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M9.75 17L9 20l-1 1h8l-1-1-.75-3M3 13h18M5 17h14a2 2 0 002-2V5a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z" />
+            </svg>
+          </div>
+          <h3 class="font-display font-semibold text-lg text-white mb-2">Custom Business Websites</h3>
+          <p class="text-sm text-slate-400 leading-relaxed">Tailored, high-converting sites engineered for local businesses, tutors, and brands.</p>
+        </div>
+
+        <div class="reveal glass-card rounded-3xl p-6 group">
+          <div class="w-11 h-11 rounded-2xl bg-violet-500/15 border border-violet-400/25 flex items-center justify-center mb-5 group-hover:scale-110 transition-transform">
+            <svg class="w-5 h-5 text-violet-300" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M16 11V7a4 4 0 00-8 0v4M5 9h14l1 12H4L5 9z" />
+            </svg>
+          </div>
+          <h3 class="font-display font-semibold text-lg text-white mb-2">E-Commerce Storefronts</h3>
+          <p class="text-sm text-slate-400 leading-relaxed">Clean product catalogs, smooth checkout flows, and WhatsApp-friendly ordering UX.</p>
+        </div>
+
+        <div class="reveal glass-card rounded-3xl p-6 group">
+          <div class="w-11 h-11 rounded-2xl bg-blue-500/15 border border-blue-400/25 flex items-center justify-center mb-5 group-hover:scale-110 transition-transform">
+            <svg class="w-5 h-5 text-blue-300" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M14 10l-2 1m0 0l-2-1m2 1v2.5M20 7l-2 1m2-1l-2-1m2 1v2.5M14 4l-2-1-2 1M4 7l2-1M4 7l2 1M4 7v2.5M12 21l-2-1m2 1l2-1m-2 1v-2.5M6 18l-2-1v-2.5M18 18l2-1v-2.5" />
+            </svg>
+          </div>
+          <h3 class="font-display font-semibold text-lg text-white mb-2">Interactive Animations &amp; UI</h3>
+          <p class="text-sm text-slate-400 leading-relaxed">Futuristic motion design, canvas particles, glassmorphism, and micro-interactions.</p>
+        </div>
+
+        <div class="reveal glass-card rounded-3xl p-6 group">
+          <div class="w-11 h-11 rounded-2xl bg-emerald-500/15 border border-emerald-400/25 flex items-center justify-center mb-5 group-hover:scale-110 transition-transform">
+            <svg class="w-5 h-5 text-emerald-300" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M12 18h.01M8 21h8a2 2 0 002-2V5a2 2 0 00-2-2H8a2 2 0 00-2 2v14a2 2 0 002 2z" />
+            </svg>
+          </div>
+          <h3 class="font-display font-semibold text-lg text-white mb-2">Responsive Mobile-First</h3>
+          <p class="text-sm text-slate-400 leading-relaxed">Fluid layouts crafted to look sharp and perform fast on phones, tablets, and desktops.</p>
+        </div>
+      </div>
+
+      <!-- Tech & Tools Badges -->
+      <div class="reveal glass rounded-3xl p-6 sm:p-8">
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 mb-6">
+          <h3 class="font-display font-semibold text-xl text-white">Tech &amp; Tools</h3>
+          <span class="font-mono text-xs text-slate-400">Core stack powering my builds</span>
+        </div>
+        <div class="flex flex-wrap gap-3">
+          <span class="skill-badge px-4 py-2.5 rounded-2xl bg-white/[0.04] border border-white/10 text-sm font-mono text-slate-200 hover:border-cyan-400/50 hover:text-cyan-200 transition-all cursor-default">HTML5</span>
+          <span class="skill-badge px-4 py-2.5 rounded-2xl bg-white/[0.04] border border-white/10 text-sm font-mono text-slate-200 hover:border-cyan-400/50 hover:text-cyan-200 transition-all cursor-default">CSS3</span>
+          <span class="skill-badge px-4 py-2.5 rounded-2xl bg-white/[0.04] border border-white/10 text-sm font-mono text-slate-200 hover:border-violet-400/50 hover:text-violet-200 transition-all cursor-default">JavaScript</span>
+          <span class="skill-badge px-4 py-2.5 rounded-2xl bg-white/[0.04] border border-white/10 text-sm font-mono text-slate-200 hover:border-blue-400/50 hover:text-blue-200 transition-all cursor-default">Interactive 3D / Canvas Animations</span>
+          <span class="skill-badge px-4 py-2.5 rounded-2xl bg-white/[0.04] border border-white/10 text-sm font-mono text-slate-200 hover:border-cyan-400/50 hover:text-cyan-200 transition-all cursor-default">Git &amp; GitHub</span>
+          <span class="skill-badge px-4 py-2.5 rounded-2xl bg-white/[0.04] border border-white/10 text-sm font-mono text-slate-200 hover:border-emerald-400/50 hover:text-emerald-200 transition-all cursor-default">Responsive Design</span>
+          <span class="skill-badge px-4 py-2.5 rounded-2xl bg-white/[0.04] border border-white/10 text-sm font-mono text-slate-200 hover:border-violet-400/50 hover:text-violet-200 transition-all cursor-default">Video Editing</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- 5. CONTACT SECTION -->
+    <section id="contact" class="py-20 sm:py-28">
+      <div class="reveal mb-12">
+        <span class="font-mono text-xs uppercase tracking-[0.25em] text-cyan-400 block mb-2">04 // Get In Touch</span>
+        <h2 class="font-display font-bold text-3xl sm:text-4xl lg:text-5xl text-white">Let’s Build Something Futuristic</h2>
+        <p class="text-slate-400 mt-3 max-w-2xl">
+          Have a website idea, business project, or collaboration in mind? Reach out directly via email or phone, or drop a message below.
+        </p>
+      </div>
+
+      <div class="grid lg:grid-cols-12 gap-6 items-start">
+        <!-- Direct Contact Cards -->
+        <div class="reveal lg:col-span-5 flex flex-col gap-5">
+          <!-- Email Card -->
+          <div class="glass-card rounded-3xl p-6">
+            <div class="flex items-start justify-between gap-4 mb-4">
+              <div class="w-11 h-11 rounded-2xl bg-cyan-500/15 border border-cyan-400/30 flex items-center justify-center">
+                <svg class="w-5 h-5 text-cyan-300" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M3 8l9 6 9-6M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z" />
+                </svg>
+              </div>
+              <button onclick="copyText('iyadsoulaimani97@gmail.com', 'Email copied to clipboard!')" class="px-3.5 py-1.5 rounded-xl bg-white/5 hover:bg-cyan-500/20 border border-white/10 hover:border-cyan-400/40 font-mono text-xs text-slate-200 hover:text-cyan-200 transition-all">
+                Copy
+              </button>
+            </div>
+            <p class="font-mono text-xs uppercase tracking-wider text-slate-400 mb-1">Direct Email</p>
+            <a href="mailto:iyadsoulaimani97@gmail.com" class="font-display font-medium text-base sm:text-lg text-white hover:text-cyan-300 transition-colors break-all">
+              iyadsoulaimani97@gmail.com
+            </a>
+          </div>
+
+          <!-- Phone Card -->
+          <div class="glass-card rounded-3xl p-6">
+            <div class="flex items-start justify-between gap-4 mb-4">
+              <div class="w-11 h-11 rounded-2xl bg-violet-500/15 border border-violet-400/30 flex items-center justify-center">
+                <svg class="w-5 h-5 text-violet-300" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M3 5a2 2 0 012-2h3.28a1 1 0 01.95.68l1.5 4.5a1 1 0 01-.5 1.21l-2.26 1.13a11.04 11.04 0 005.52 5.52l1.13-2.26a1 1 0 011.21-.5l4.5 1.5a1 1 0 01.68.95V19a2 2 0 01-2 2h-1C9.72 21 3 14.28 3 6V5z" />
+                </svg>
+              </div>
+              <button onclick="copyText('+34 685 09 11 28', 'Phone number copied to clipboard!')" class="px-3.5 py-1.5 rounded-xl bg-white/5 hover:bg-violet-500/20 border border-white/10 hover:border-violet-400/40 font-mono text-xs text-slate-200 hover:text-violet-200 transition-all">
+                Copy
+              </button>
+            </div>
+            <p class="font-mono text-xs uppercase tracking-wider text-slate-400 mb-1">Phone / WhatsApp</p>
+            <a href="tel:+34685091128" class="font-display font-medium text-lg sm:text-xl text-white hover:text-violet-300 transition-colors">
+              +34 685 09 11 28
+            </a>
+          </div>
+
+          <!-- Location & Languages Card -->
+          <div class="glass-card rounded-3xl p-6">
+            <p class="font-mono text-xs uppercase tracking-wider text-slate-400 mb-2">Base &amp; Languages</p>
+            <p class="text-white font-display font-medium text-base mb-1">Marrakech, Morocco (Izdihar / Menara)</p>
+            <p class="text-sm text-slate-400">Fluent in French, English &amp; Darija</p>
+          </div>
+        </div>
+
+        <!-- Interactive Message Form -->
+        <div class="reveal lg:col-span-7 glass-card rounded-3xl p-6 sm:p-8">
+          <h3 class="font-display font-semibold text-xl text-white mb-6">Send a Message</h3>
+          <form id="contactForm" class="space-y-5" novalidate>
+            <div class="grid sm:grid-cols-2 gap-5">
+              <div>
+                <label for="senderName" class="block font-mono text-xs uppercase tracking-wider text-slate-400 mb-2">Your Name</label>
+                <input type="text" id="senderName" required placeholder="John Doe" class="w-full px-4 py-3 rounded-2xl bg-obsidian/70 border border-white/10 text-slate-100 placeholder-slate-600 focus:outline-none focus:border-cyan-400/60 focus:ring-1 focus:ring-cyan-400/40 transition-all text-sm" />
+              </div>
+              <div>
+                <label for="senderEmail" class="block font-mono text-xs uppercase tracking-wider text-slate-400 mb-2">Your Email</label>
+                <input type="email" id="senderEmail" required placeholder="you@example.com" class="w-full px-4 py-3 rounded-2xl bg-obsidian/70 border border-white/10 text-slate-100 placeholder-slate-600 focus:outline-none focus:border-cyan-400/60 focus:ring-1 focus:ring-cyan-400/40 transition-all text-sm" />
+              </div>
+            </div>
+
+            <div>
+              <label for="senderSubject" class="block font-mono text-xs uppercase tracking-wider text-slate-400 mb-2">Project Type</label>
+              <select id="senderSubject" class="w-full px-4 py-3 rounded-2xl bg-obsidian/70 border border-white/10 text-slate-100 focus:outline-none focus:border-cyan-400/60 focus:ring-1 focus:ring-cyan-400/40 transition-all text-sm">
+                <option value="Custom Business Website">Custom Business Website</option>
+                <option value="E-Commerce Storefront">E-Commerce Storefront</option>
+                <option value="Interactive Animation / UI">Interactive Animation / UI</option>
+                <option value="Collaboration / Other">Collaboration / Other</option>
+              </select>
+            </div>
+
+            <div>
+              <label for="senderMessage" class="block font-mono text-xs uppercase tracking-wider text-slate-400 mb-2">Message</label>
+              <textarea id="senderMessage" rows="5" required placeholder="Tell me about your project, timeline, and goals..." class="w-full px-4 py-3 rounded-2xl bg-obsidian/70 border border-white/10 text-slate-100 placeholder-slate-600 focus:outline-none focus:border-cyan-400/60 focus:ring-1 focus:ring-cyan-400/40 transition-all text-sm resize-none"></textarea>
+            </div>
+
+            <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pt-2">
+              <button type="submit" class="px-7 py-3.5 rounded-2xl bg-gradient-to-r from-cyan-500 to-violet-600 text-white font-medium text-sm shadow-lg shadow-cyan-500/20 hover:shadow-cyan-400/35 hover:-translate-y-0.5 transition-all">
+                Send Message
+              </button>
+              <span id="formFeedback" class="text-xs font-mono hidden"></span>
+            </div>
+          </form>
+        </div>
+      </div>
+    </section>
+
+    <!-- 6. MINIMAL FOOTER -->
+    <footer class="border-t border-white/10 py-10 mt-6">
+      <div class="flex flex-col sm:flex-row items-center justify-between gap-4 text-xs sm:text-sm text-slate-400">
+        <div class="flex items-center gap-2.5">
+          <span class="font-display font-semibold text-white">Iyad Soulaimani</span>
+          <span class="text-slate-600">•</span>
+          <span>© 2026</span>
+        </div>
+        <div class="font-mono text-xs text-slate-400 flex items-center gap-2">
+          <span class="w-1.5 h-1.5 rounded-full bg-cyan-400"></span>
+          Crafted in Marrakech, Morocco
+        </div>
+      </div>
+    </footer>
+  </main>
+
+  <!-- Project Detail Modal -->
+  <div id="projectModal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-black/75 backdrop-blur-md opacity-0">
+    <div id="projectModalContent" class="glass w-full max-w-2xl rounded-3xl overflow-hidden border border-cyan-400/25 transform scale-95 opacity-0">
+      <div id="modalAccentBar" class="h-2 w-full bg-gradient-to-r from-cyan-500 to-violet-600"></div>
+      <div class="p-6 sm:p-8">
+        <div class="flex items-start justify-between gap-4 mb-4">
+          <div>
+            <span id="modalCategory" class="font-mono text-[11px] uppercase tracking-widest text-cyan-300 block mb-1"></span>
+            <h3 id="modalTitle" class="font-display font-bold text-2xl sm:text-3xl text-white"></h3>
+          </div>
+          <button id="closeModalBtn" aria-label="Close modal" class="p-2 rounded-xl bg-white/5 hover:bg-white/10 text-slate-300 hover:text-white transition-colors">
+            <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
+            </svg>
+          </button>
+        </div>
+
+        <p id="modalDescription" class="text-slate-300 leading-relaxed text-sm sm:text-base mb-6"></p>
+
+        <div class="mb-6">
+          <h4 class="font-mono text-xs uppercase tracking-wider text-slate-400 mb-3">Key Highlights</h4>
+          <ul id="modalHighlights" class="space-y-2 text-sm text-slate-200"></ul>
+        </div>
+
+        <div class="flex flex-wrap gap-2 mb-7" id="modalTags"></div>
+
+        <div class="flex flex-wrap items-center justify-between gap-3 pt-4 border-t border-white/10">
+          <a href="#contact" onclick="closeModal()" class="px-5 py-2.5 rounded-xl bg-gradient-to-r from-cyan-500 to-violet-600 text-white text-sm font-medium hover:opacity-95 transition-opacity">
+            Request Similar Project
+          </a>
+          <button onclick="closeModal()" class="px-5 py-2.5 rounded-xl bg-white/5 hover:bg-white/10 text-slate-200 text-sm transition-colors">
+            Close
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast Notification -->
+  <div id="toast" class="fixed bottom-6 left-1/2 -translate-x-1/2 z-50 pointer-events-none opacity-0 translate-y-4 transition-all duration-300">
+    <div class="glass px-5 py-2.5 rounded-2xl border border-cyan-400/40 shadow-lg shadow-cyan-500/20 flex items-center gap-2.5 text-sm font-mono text-cyan-200">
+      <svg class="w-4 h-4 text-emerald-400" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
+        <path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7" />
+      </svg>
+      <span id="toastText">Copied!</span>
+    </div>
+  </div>
+
+  <!-- JavaScript -->
+  <script>
+    // =========================================================================
+    // 1. LIVE MARRAKECH CLOCK (Africa/Casablanca)
+    // =========================================================================
+    function updateMarrakechClock() {
+      try {
+        const now = new Date();
+        const formatter = new Intl.DateTimeFormat('en-GB', {
+          timeZone: 'Africa/Casablanca',
+          hour: '2-digit',
+          minute: '2-digit',
+          second: '2-digit',
+          hour12: false,
+        });
+        const formatted = formatter.format(now);
+        const navClock = document.getElementById('navClock');
+        const heroClock = document.getElementById('heroClock');
+        const mobileClock = document.getElementById('mobileClock');
+        if (navClock) navClock.textContent = formatted;
+        if (heroClock) heroClock.textContent = formatted;
+        if (mobileClock) mobileClock.textContent = formatted;
+      } catch (e) {
+        // Fallback if timeZone API fails
+      }
+    }
+    updateMarrakechClock();
+    setInterval(updateMarrakechClock, 1000);
+
+    // =========================================================================
+    // 2. TYPING / CYCLING ROLE TEXT EFFECT
+    // =========================================================================
+    const roles = [
+      'Freelance Web Developer',
+      'Interactive 3D & HTML Creator',
+      'Digital Entrepreneur',
+    ];
+    let roleIdx = 0;
+    let charIdx = 0;
+    let isDeleting = false;
+    const typedRoleEl = document.getElementById('typedRole');
+
+    function typeLoop() {
+      const current = roles[roleIdx];
+      if (!isDeleting) {
+        typedRoleEl.textContent = current.substring(0, charIdx + 1);
+        charIdx++;
+        if (charIdx === current.length) {
+          isDeleting = true;
+          setTimeout(typeLoop, 1800);
+          return;
+        }
+      } else {
+        typedRoleEl.textContent = current.substring(0, charIdx - 1);
+        charIdx--;
+        if (charIdx === 0) {
+          isDeleting = false;
+          roleIdx = (roleIdx + 1) % roles.length;
+        }
+      }
+      setTimeout(typeLoop, isDeleting ? 40 : 75);
+    }
+    typeLoop();
+
+    // =========================================================================
+    // 3. INTERACTIVE PARTICLE / CONSTELLATION BACKGROUND CANVAS
+    // =========================================================================
+    const canvas = document.getElementById('particleCanvas');
+    const ctx = canvas.getContext('2d');
+    let particles = [];
+    const mouse = { x: null, y: null, radius: 135 };
+
+    function resizeCanvas() {
+      canvas.width = window.innerWidth;
+      canvas.height = window.innerHeight;
+      initParticles();
+    }
+
+    window.addEventListener('resize', resizeCanvas);
+    window.addEventListener('mousemove', (e) => {
+      mouse.x = e.clientX;
+      mouse.y = e.clientY;
+    });
+    window.addEventListener('mouseout', () => {
+      mouse.x = null;
+      mouse.y = null;
+    });
+
+    class Particle {
+      constructor() {
+        this.x = Math.random() * canvas.width;
+        this.y = Math.random() * canvas.height;
+        this.vx = (Math.random() - 0.5) * 0.45;
+        this.vy = (Math.random() - 0.5) * 0.45;
+        this.size = Math.random() * 1.8 + 0.8;
+        this.color = Math.random() > 0.45 ? 'rgba(34, 211, 238, 0.7)' : 'rgba(139, 92, 246, 0.7)';
+      }
+
+      update() {
+        this.x += this.vx;
+        this.y += this.vy;
+
+        if (this.x < 0 || this.x > canvas.width) this.vx *= -1;
+        if (this.y < 0 || this.y > canvas.height) this.vy *= -1;
+
+        // Subtle mouse repulsion/attraction glow
+        if (mouse.x !== null && mouse.y !== null) {
+          const dx = this.x - mouse.x;
+          const dy = this.y - mouse.y;
+          const dist = Math.sqrt(dx * dx + dy * dy);
+          if (dist < mouse.radius && dist > 0) {
+            const force = (mouse.radius - dist) / mouse.radius;
+            this.x += (dx / dist) * force * 0.8;
+            this.y += (dy / dist) * force * 0.8;
+          }
+        }
+      }
+
+      draw() {
+        ctx.beginPath();
+        ctx.arc(this.x, this.y, this.size, 0, Math.PI * 2);
+        ctx.fillStyle = this.color;
+        ctx.fill();
+      }
+    }
+
+    function initParticles() {
+      const count = Math.min(Math.floor((canvas.width * canvas.height) / 17000), 85);
+      particles = [];
+      for (let i = 0; i < count; i++) {
+        particles.push(new Particle());
+      }
+    }
+
+    function connectParticles() {
+      const maxDist = 125;
+      for (let a = 0; a < particles.length; a++) {
+        for (let b = a + 1; b < particles.length; b++) {
+          const dx = particles[a].x - particles[b].x;
+          const dy = particles[a].y - particles[b].y;
+          const dist = Math.sqrt(dx * dx + dy * dy);
+          if (dist < maxDist) {
+            const alpha = (1 - dist / maxDist) * 0.16;
+            ctx.strokeStyle = `rgba(34, 211, 238, ${alpha})`;
+            ctx.lineWidth = 0.8;
+            ctx.beginPath();
+            ctx.moveTo(particles[a].x, particles[a].y);
+            ctx.lineTo(particles[b].x, particles[b].y);
+            ctx.stroke();
+          }
+        }
+      }
+    }
+
+    function animateParticles() {
+      ctx.clearRect(0, 0, canvas.width, canvas.height);
+      particles.forEach((p) => {
+        p.update();
+        p.draw();
+      });
+      connectParticles();
+      requestAnimationFrame(animateParticles);
+    }
+
+    // =========================================================================
+    // 4. SCROLL REVEAL ANIMATION
+    // =========================================================================
+    const revealObserver = new IntersectionObserver(
+      (entries) => {
+        entries.forEach((entry) => {
+          if (entry.isIntersecting) {
+            entry.target.classList.add('visible');
+          }
+        });
+      },
+      { threshold: 0.12 }
+    );
+    document.querySelectorAll('.reveal').forEach((el) => revealObserver.observe(el));
+
+    // =========================================================================
+    // 5. MOBILE MENU TOGGLE
+    // =========================================================================
+    const mobileMenuBtn = document.getElementById('mobileMenuBtn');
+    const mobileMenu = document.getElementById('mobileMenu');
+    mobileMenuBtn.addEventListener('click', () => {
+      mobileMenu.classList.toggle('hidden');
+    });
+    document.querySelectorAll('.mobile-link').forEach((link) => {
+      link.addEventListener('click', () => mobileMenu.classList.add('hidden'));
+    });
+
+    // =========================================================================
+    // 6. COPY TO CLIPBOARD + TOAST (using execCommand for iFrame compatibility)
+    // =========================================================================
+    let toastTimer;
+    function showToast(message) {
+      const toast = document.getElementById('toast');
+      const toastText = document.getElementById('toastText');
+      toastText.textContent = message;
+      toast.classList.remove('opacity-0', 'translate-y-4');
+      toast.classList.add('opacity-100', 'translate-y-0');
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => {
+        toast.classList.add('opacity-0', 'translate-y-4');
+        toast.classList.remove('opacity-100', 'translate-y-0');
+      }, 2400);
+    }
+
+    function copyText(text, message) {
+      const textarea = document.createElement('textarea');
+      textarea.value = text;
+      textarea.style.position = 'fixed';
+      textarea.style.opacity = '0';
+      document.body.appendChild(textarea);
+      textarea.select();
+      try {
+        document.execCommand('copy');
+        showToast(message);
+      } catch (err) {
+        showToast('Could not copy. Please copy manually.');
+      }
+      document.body.removeChild(textarea);
+    }
+
+    // =========================================================================
+    // 7. PROJECTS DATA, FILTERING & DETAIL MODAL
+    // =========================================================================
+    const projectsData = [
+      {
+        id: 'bazar-salama',
+        title: 'BAZAR SALAMA | Ismail Rugs',
+        category: 'client',
+        categoryLabel: 'Client Site',
+        accent: 'from-amber-400 via-orange-500 to-rose-500',
+        summary: 'Custom website designed for a Moroccan rug bazaar showcasing artisan carpets with WhatsApp and catalog-friendly UX.',
+        description:
+          'A bespoke digital storefront crafted for Bazar Salama (Ismail Rugs) in Morocco. The design honors traditional Moroccan craftsmanship while delivering a modern, fast, mobile-first browsing experience with effortless WhatsApp inquiry flow.',
+        highlights: [
+          'Curated artisan rug catalog layout optimized for high-resolution imagery.',
+          'Direct WhatsApp-friendly UX for instant customer quotes and orders.',
+          'Fully responsive experience tailored for both tourists and local buyers.',
+        ],
+        tags: ['HTML5', 'CSS3', 'JavaScript', 'WhatsApp UX', 'Mobile-First'],
+      },
+      {
+        id: 'el-mehdi-ouslim',
+        title: 'El Mehdi Ouslim — English Tutor',
+        category: 'client',
+        categoryLabel: 'Client Site',
+        accent: 'from-cyan-400 via-blue-500 to-indigo-500',
+        summary: 'Full booking website for an English teacher featuring online class scheduling, booking management, reviews, and direct contact.',
+        description:
+          'A complete online platform built for English tutor El Mehdi Ouslim. Students can explore lesson options, schedule online sessions smoothly, read verified reviews, and reach out directly from any device.',
+        highlights: [
+          'Interactive online class scheduling and booking management flow.',
+          'Dedicated student reviews section to build immediate trust.',
+          'Clean, approachable UI with instant contact options.',
+        ],
+        tags: ['Booking Flow', 'HTML/CSS/JS', 'Responsive UI', 'Client Platform'],
+      },
+      {
+        id: 'tuyi-marketplace',
+        title: 'tuyi — Online Shoe Marketplace',
+        category: 'ecommerce',
+        categoryLabel: 'E-Commerce',
+        accent: 'from-violet-400 via-fuchsia-500 to-pink-500',
+        summary: 'Online shoe marketplace built as a sleek, conversion-focused e-commerce storefront.',
+        description:
+          'tuyi is a modern footwear e-commerce concept focused on crisp product presentation, fast category browsing, and a frictionless shopping experience designed for young online shoppers.',
+        highlights: [
+          'Sleek storefront aesthetic with bold product card hierarchy.',
+          'Streamlined browsing layout optimized for mobile shoppers.',
+          'Designed with scalability and clean frontend architecture.',
+        ],
+        tags: ['E-Commerce', 'Storefront UX', 'Modern UI', 'JavaScript'],
+      },
+      {
+        id: 'futuristic-3d-labs',
+        title: 'Futuristic Portfolio & 3D Web Experiments',
+        category: 'creative',
+        categoryLabel: 'Creative / Personal',
+        accent: 'from-cyan-400 via-violet-500 to-blue-500',
+        summary: 'Interactive HTML/CSS/JS and WebGL/Three.js-inspired digital experiences with smooth animations.',
+        description:
+          'An ongoing collection of personal web experiments exploring futuristic dark-mode aesthetics, constellation particle physics, glassmorphism interfaces, and fluid scroll-triggered motion.',
+        highlights: [
+          'Mouse-reactive Canvas particle networks and ambient glow systems.',
+          'Glassmorphism design tokens paired with sharp geometric typography.',
+          'Smooth 60fps animations tuned for both desktop and mobile browsers.',
+        ],
+        tags: ['Canvas API', '3D WebGL', 'Animations', 'Glassmorphism'],
+      },
+    ];
+
+    const projectsGrid = document.getElementById('projectsGrid');
+
+    function renderProjects(filter = 'all') {
+      const filtered =
+        filter === 'all' ? projectsData : projectsData.filter((p) => p.category === filter);
+
+      projectsGrid.innerHTML = filtered
+        .map(
+          (project) => `
+          <article class="glass-card rounded-3xl overflow-hidden flex flex-col justify-between group cursor-pointer" onclick="openModal('${project.id}')">
+            <div>
+              <div class="h-1.5 w-full bg-gradient-to-r ${project.accent}"></div>
+              <div class="p-6 sm:p-7">
+                <div class="flex items-center justify-between gap-2 mb-4">
+                  <span class="px-3 py-1 rounded-full bg-white/[0.05] border border-white/10 font-mono text-[10px] uppercase tracking-widest text-cyan-300">
+                    ${project.categoryLabel}
+                  </span>
+                  <span class="text-slate-400 group-hover:text-cyan-300 group-hover:translate-x-1 transition-all">
+                    <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                      <path stroke-linecap="round" stroke-linejoin="round" d="M17 8l4 4m0 0l-4 4m4-4H3" />
+                    </svg>
+                  </span>
+                </div>
+                <h3 class="font-display font-bold text-xl sm:text-2xl text-white group-hover:text-cyan-200 transition-colors mb-3">
+                  ${project.title}
+                </h3>
+                <p class="text-sm text-slate-400 leading-relaxed mb-5">
+                  ${project.summary}
+                </p>
+              </div>
+            </div>
+            <div class="px-6 sm:px-7 pb-6 flex flex-wrap gap-2">
+              ${project.tags
+                .map(
+                  (t) =>
+                    `<span class="px-2.5 py-1 rounded-lg bg-obsidian/70 border border-white/10 font-mono text-[11px] text-slate-300">${t}</span>`
+                )
+                .join('')}
+            </div>
+          </article>
+        `
+        )
+        .join('');
+    }
+
+    renderProjects();
+
+    // Filter Button Events
+    document.querySelectorAll('.filter-btn').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        document.querySelectorAll('.filter-btn').forEach((b) => {
+          b.className =
+            'filter-btn px-4 py-2 rounded-xl text-xs sm:text-sm font-medium glass text-slate-300 hover:text-white transition-all';
+        });
+        btn.className =
+          'filter-btn active px-4 py-2 rounded-xl text-xs sm:text-sm font-medium bg-cyan-500/20 text-cyan-200 border border-cyan-400/40 transition-all';
+        renderProjects(btn.dataset.filter);
+      });
+    });
+
+    // Modal Controls
+    const modal = document.getElementById('projectModal');
+    const modalContent = document.getElementById('projectModalContent');
+
+    function openModal(id) {
+      const p = projectsData.find((item) => item.id === id);
+      if (!p) return;
+
+      document.getElementById('modalAccentBar').className = `h-2 w-full bg-gradient-to-r ${p.accent}`;
+      document.getElementById('modalCategory').textContent = p.categoryLabel;
+      document.getElementById('modalTitle').textContent = p.title;
+      document.getElementById('modalDescription').textContent = p.description;
+      document.getElementById('modalHighlights').innerHTML = p.highlights
+        .map((h) => `<li class="flex gap-2.5"><span class="text-cyan-400">▸</span><span>${h}</span></li>`)
+        .join('');
+      document.getElementById('modalTags').innerHTML = p.tags
+        .map(
+          (t) =>
+            `<span class="px-3 py-1 rounded-xl bg-white/[0.05] border border-white/10 font-mono text-xs text-slate-200">${t}</span>`
+        )
+        .join('');
+
+      modal.classList.remove('hidden');
+      modal.classList.add('flex');
+      requestAnimationFrame(() => {
+        modal.classList.remove('opacity-0');
+        modalContent.classList.remove('scale-95', 'opacity-0');
+        modalContent.classList.add('scale-100', 'opacity-100');
+      });
+      document.body.style.overflow = 'hidden';
+    }
+
+    function closeModal() {
+      modal.classList.add('opacity-0');
+      modalContent.classList.remove('scale-100', 'opacity-100');
+      modalContent.classList.add('scale-95', 'opacity-0');
+      setTimeout(() => {
+        modal.classList.add('hidden');
+        modal.classList.remove('flex');
+        document.body.style.overflow = '';
+      }, 260);
+    }
+
+    document.getElementById('closeModalBtn').addEventListener('click', closeModal);
+    modal.addEventListener('click', (e) => {
+      if (e.target === modal) closeModal();
+    });
+    window.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape' && !modal.classList.contains('hidden')) closeModal();
+    });
+
+    // =========================================================================
+    // 8. CONTACT FORM VALIDATION & FEEDBACK
+    // =========================================================================
+    const contactForm = document.getElementById('contactForm');
+    const formFeedback = document.getElementById('formFeedback');
+
+    contactForm.addEventListener('submit', (e) => {
+      e.preventDefault();
+      const name = document.getElementById('senderName').value.trim();
+      const email = document.getElementById('senderEmail').value.trim();
+      const message = document.getElementById('senderMessage').value.trim();
+
+      if (!name || !email || !message) {
+        formFeedback.textContent = 'Please fill in all required fields.';
+        formFeedback.className = 'text-xs font-mono text-rose-400 block';
+        return;
+      }
+
+      if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
+        formFeedback.textContent = 'Please enter a valid email address.';
+        formFeedback.className = 'text-xs font-mono text-rose-400 block';
+        return;
+      }
+
+      formFeedback.textContent = `Message ready! Thanks, ${name}. I will get back to you soon.`;
+      formFeedback.className = 'text-xs font-mono text-emerald-400 block';
+      showToast('Message sent successfully!');
+      contactForm.reset();
+    });
+
+    // Initialize Canvas on Window Load
+    window.onload = function () {
+      resizeCanvas();
+      animateParticles();
+    };
+  </script>
+</body>
+</html>
